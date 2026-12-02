@@ -15,6 +15,17 @@ Interfaz web (React 18 + Vite) que consume la API REST de AgroValle Connect. Cad
 | `/ordenes` | Mis órdenes; el agricultor confirma el alistamiento y programa el despacho con cotización de flete | HU-13, HU-14 | Comprador y agricultor |
 | `/panel` | Mis fincas, mis ofertas y publicación de cosechas | HU-08, HU-02 | Agricultor |
 
+## Imágenes de producto
+
+La API no guarda fotos de producto, así que cada tarjeta muestra la imagen de su **categoría**
+([`ImagenCategoria.jsx`](src/componentes/ImagenCategoria.jsx)). Por defecto es una ilustración con el
+color de la categoría. Para usar una foto real:
+
+1. Copie la imagen en `frontend/public/categorias/`, por ejemplo `cafe.webp` (recomendado: 800×500, WebP).
+2. Regístrela en `FOTOS_CATEGORIA` de [`src/catalogos.js`](src/catalogos.js): `'Café': '/categorias/cafe.webp'`.
+
+Use solo imágenes propias o con licencia que permita su uso.
+
 ## Desarrollo local
 
 ```bash
