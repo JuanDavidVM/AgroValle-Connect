@@ -40,6 +40,7 @@ export default function Registro() {
   return (
     <div className="caja-centrada caja-ancha">
       <div className="tarjeta">
+        <img className="logo-grande" src="/logo-agrovalle-grande.webp" alt="AgroValle Connect" width="260" height="144" />
         <h1>Crear cuenta</h1>
         <div className="pestanas" role="tablist">
           <button type="button" role="tab" aria-selected={tipo === 'AGRICULTOR'}

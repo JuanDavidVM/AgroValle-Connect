@@ -13,9 +13,8 @@ export default function Encabezado() {
   return (
     <header className="encabezado">
       <div className="contenedor encabezado-fila">
-        <Link to="/" className="marca">
-          <img src="/favicon.svg" alt="" width="28" height="28" />
-          <span>AgroValle <b>Connect</b></span>
+        <Link to="/" className="marca" aria-label="AgroValle Connect, inicio">
+          <img src="/logo-agrovalle.webp" alt="AgroValle Connect" width="94" height="52" />
         </Link>
         <nav className="menu" aria-label="Principal">
           <NavLink to="/" end>Catálogo</NavLink>

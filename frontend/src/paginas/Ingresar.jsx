@@ -31,6 +31,7 @@ export default function Ingresar() {
   return (
     <div className="caja-centrada">
       <div className="tarjeta">
+        <img className="logo-grande" src="/logo-agrovalle-grande.webp" alt="AgroValle Connect" width="260" height="144" />
         <h1>Ingresar</h1>
         {ubicacion.state?.registrado && (
           <Aviso exito="Cuenta creada. Ingrese con su correo y contraseña." />
