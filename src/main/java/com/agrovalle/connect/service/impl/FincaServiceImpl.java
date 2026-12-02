@@ -9,6 +9,7 @@ import com.agrovalle.connect.repository.FincaRepository;
 import com.agrovalle.connect.service.AgricultorService;
 import com.agrovalle.connect.service.CatalogoService;
 import com.agrovalle.connect.service.FincaService;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,5 +51,14 @@ public class FincaServiceImpl implements FincaService {
         finca.setAgricultor(agricultor);
 
         return FincaResponse.desde(fincaRepository.save(finca));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<FincaResponse> listarPropias(String correoAgricultor) {
+        Agricultor agricultor = agricultorService.obtenerPorCorreo(correoAgricultor);
+        return fincaRepository.findByAgricultorIdOrderByFechaRegistroDesc(agricultor.getId()).stream()
+                .map(FincaResponse::desde)
+                .toList();
     }
 }

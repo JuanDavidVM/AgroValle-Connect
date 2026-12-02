@@ -37,4 +37,20 @@ public interface OrdenService {
      * @throws com.agrovalle.connect.exception.ConflictoException si la orden ya fue alistada
      */
     OrdenResponse alistar(String correoAgricultor, String numeroOrden);
+
+    /**
+     * Lista las ordenes que emitio el comprador autenticado, de la mas reciente a la mas antigua.
+     *
+     * @param correoComprador correo del usuario autenticado (subject del JWT)
+     * @return sus ordenes; vacio si aun no emite ninguna
+     */
+    List<OrdenResponse> listarDelComprador(String correoComprador);
+
+    /**
+     * Lista las ordenes dirigidas al agricultor autenticado, de la mas reciente a la mas antigua.
+     *
+     * @param correoAgricultor correo del usuario autenticado (subject del JWT)
+     * @return las ordenes que debe alistar y despachar; vacio si no tiene ninguna
+     */
+    List<OrdenResponse> listarDelAgricultor(String correoAgricultor);
 }

@@ -122,4 +122,13 @@ public class ProductoServiceImpl implements ProductoService {
         }
         return request.descripcion().trim();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductoResponse> listarPropias(String correoAgricultor) {
+        Agricultor agricultor = agricultorService.obtenerPorCorreo(correoAgricultor);
+        return productoRepository.findByFincaAgricultorIdOrderByFechaPublicacionDesc(agricultor.getId()).stream()
+                .map(ProductoResponse::desde)
+                .toList();
+    }
 }

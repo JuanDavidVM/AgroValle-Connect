@@ -11,6 +11,8 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     List<Producto> findByEstadoOrderByFechaPublicacionDesc(EstadoOferta estado);
 
+    List<Producto> findByFincaAgricultorIdOrderByFechaPublicacionDesc(Long agricultorId);
+
     List<Producto> findByEstadoAndFincaMunicipioOrderByFechaPublicacionDesc(
             EstadoOferta estado, Municipio municipio);
 

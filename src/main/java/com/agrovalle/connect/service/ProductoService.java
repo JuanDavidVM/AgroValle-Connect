@@ -39,4 +39,12 @@ public interface ProductoService {
      * @throws com.agrovalle.connect.exception.RecursoNoEncontradoException si no existe una oferta con ese id
      */
     ProductoResponse obtenerDetalle(Long id);
+
+    /**
+     * Lista todas las ofertas del agricultor autenticado, activas o no, de la mas reciente a la mas antigua.
+     *
+     * @param correoAgricultor correo del usuario autenticado (subject del JWT)
+     * @return sus ofertas; vacio si aun no publica ninguna
+     */
+    List<ProductoResponse> listarPropias(String correoAgricultor);
 }

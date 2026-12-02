@@ -9,6 +9,7 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/ordenes")
 @Tag(name = "HU-12 Órdenes")
 public class OrdenController {
+
+    private static final String ROL_AGRICULTOR = "ROLE_AGRICULTOR";
 
     private final OrdenService ordenService;
 
@@ -34,6 +37,25 @@ public class OrdenController {
     public ResponseEntity<List<OrdenResponse>> emitir(Authentication authentication) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ordenService.emitir(authentication.getName()));
+    }
+
+    /**
+     * Lista las ordenes del usuario autenticado: las que emitio si es comprador, las que le
+     * llegaron si es agricultor.
+     *
+     * @param authentication usuario autenticado
+     * @return sus ordenes, de la mas reciente a la mas antigua
+     */
+    @GetMapping
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Listar mis órdenes: las emitidas si soy comprador, las recibidas si soy agricultor "
+            + "(200 OK; 401 sin token)")
+    public List<OrdenResponse> listarPropias(Authentication authentication) {
+        boolean esAgricultor = authentication.getAuthorities().stream()
+                .anyMatch(a -> ROL_AGRICULTOR.equals(a.getAuthority()));
+        return esAgricultor
+                ? ordenService.listarDelAgricultor(authentication.getName())
+                : ordenService.listarDelComprador(authentication.getName());
     }
 
     @PatchMapping("/{numeroOrden}/alistamiento")
