@@ -50,6 +50,20 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.buscarOfertas(municipio, categoria));
     }
 
+    /**
+     * Lista las ofertas del agricultor autenticado, activas o no.
+     *
+     * @param authentication agricultor autenticado
+     * @return sus ofertas
+     */
+    @GetMapping("/mios")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Listar las ofertas del agricultor autenticado, activas o no "
+            + "(200 OK; 401 sin token; 403 si no es agricultor)")
+    public List<ProductoResponse> listarPropias(Authentication authentication) {
+        return productoService.listarPropias(authentication.getName());
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Consultar el detalle completo de una oferta por su identificador "
             + "(200 OK con finca, municipio de origen, cantidad disponible y precio; "

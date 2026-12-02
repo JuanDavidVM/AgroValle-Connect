@@ -83,6 +83,9 @@ public class SecurityConfig {
                     auth.requestMatchers(HttpMethod.GET, "/api/v1/estado").permitAll();
                     auth.requestMatchers("/error").permitAll()
                             .requestMatchers(HttpMethod.POST, "/api/v1/fincas").hasRole("AGRICULTOR")
+                            // Antes de la regla publica de productos: "/mios" tambien encaja en "/*".
+                            .requestMatchers(HttpMethod.GET, "/api/v1/productos/mios").hasRole("AGRICULTOR")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/fincas").hasRole("AGRICULTOR")
                             .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*").permitAll()
                             .requestMatchers(HttpMethod.GET, "/api/v1/precios/promedio").permitAll()
                             .requestMatchers(HttpMethod.POST, "/api/v1/productos").hasRole("AGRICULTOR")

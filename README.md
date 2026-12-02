@@ -149,6 +149,9 @@ agrovalle-connect/
 | GET | `/api/v1/precios/promedio?producto=Cafe&horas=24` | HU-03: precio promedio por kg sobre transacciones de la ventana (24 h por defecto, máximo 720) y sobre ofertas activas | Público |
 | POST | `/api/v1/despachos` | HU-14: programa la ruta de una orden `ALISTADA`; calcula el flete con el patrón Strategy según la zona del municipio de origen y publica `DespachoProgramadoEvent` | Requiere JWT con rol AGRICULTOR |
 | GET | `/api/v1/despachos/cotizacion?municipio=Dagua&kg=100` | HU-14: cotiza el flete desde un municipio del Valle | Público |
+| GET | `/api/v1/fincas` | Mis fincas | Requiere JWT con rol AGRICULTOR |
+| GET | `/api/v1/productos/mios` | Mis ofertas, activas o no | Requiere JWT con rol AGRICULTOR |
+| GET | `/api/v1/ordenes` | Mis órdenes: las emitidas si soy comprador, las recibidas si soy agricultor | Requiere JWT |
 | GET | `/api/v1/estado` | Estado del servicio, versión y perfiles activos; lo verifica el pipeline de CD | Público |
 
 La documentación interactiva está en `/swagger-ui.html` con la aplicación en ejecución.

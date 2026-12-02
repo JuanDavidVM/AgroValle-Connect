@@ -119,6 +119,24 @@ public class OrdenServiceImpl implements OrdenService {
         return OrdenResponse.desde(ordenRepository.save(orden));
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrdenResponse> listarDelComprador(String correoComprador) {
+        CompradorComercial comprador = compradorComercialService.obtenerPorCorreo(correoComprador);
+        return ordenRepository.findByCompradorIdOrderByFechaCreacionDesc(comprador.getId()).stream()
+                .map(OrdenResponse::desde)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<OrdenResponse> listarDelAgricultor(String correoAgricultor) {
+        Agricultor agricultor = agricultorService.obtenerPorCorreo(correoAgricultor);
+        return ordenRepository.findByAgricultorIdOrderByFechaCreacionDesc(agricultor.getId()).stream()
+                .map(OrdenResponse::desde)
+                .toList();
+    }
+
     private void consumirReservas(CompradorComercial comprador, ItemCarrito item, Orden orden) {
         List<Reserva> activas = reservaRepository.findByCompradorIdAndProductoIdAndEstado(
                 comprador.getId(), item.getProducto().getId(), EstadoReserva.ACTIVA);
