@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { CATEGORIAS, MUNICIPIOS } from '../catalogos.js';
 import { Aviso, Campo, Cargando, Vacio } from '../componentes/comunes.jsx';
-import { cop, dia, enDias, hoy, kg } from '../formato.js';
+import ImagenCategoria from '../componentes/ImagenCategoria.jsx';
+import { cop, diaCorto, enDias, hoy, kg } from '../formato.js';
 
 const OFERTA_VACIA = { fincaId: '', tipo: '', categoria: '', cantidadKg: '', precioUnitario: '', fechaCosecha: enDias(3), descripcion: '' };
 
@@ -45,7 +46,7 @@ function NuevaFinca({ alRegistrar }) {
         </Campo>
       </div>
       <Aviso error={error} />
-      <button className="boton boton-secundario" disabled={enviando}>{enviando ? 'Registrando…' : 'Registrar finca'}</button>
+      <button className="boton boton-primario" disabled={enviando}>{enviando ? 'Registrando…' : 'Registrar finca'}</button>
     </form>
   );
 }
@@ -107,68 +108,132 @@ function NuevaOferta({ fincas, alPublicar }) {
   );
 }
 
-/** Panel del agricultor: sus fincas, sus ofertas y la publicacion de nuevas cosechas. */
+function Plegable({ titulo, abierto, alCambiar, children }) {
+  return (
+    <section className={`tarjeta plegable ${abierto ? 'abierto' : ''}`}>
+      <button type="button" className="plegable-cabeza" aria-expanded={abierto} onClick={alCambiar}>
+        <span>{titulo}</span><span className="plegable-signo" aria-hidden="true">{abierto ? '−' : '+'}</span>
+      </button>
+      {abierto && <div className="plegable-cuerpo">{children}</div>}
+    </section>
+  );
+}
+
+/** Panel del agricultor: resumen, sus ofertas, sus fincas y la publicacion de nuevas cosechas. */
 export default function Panel() {
   const [fincas, setFincas] = useState(null);
   const [ofertas, setOfertas] = useState(null);
+  const [ordenes, setOrdenes] = useState([]);
   const [error, setError] = useState(null);
+  const [publicando, setPublicando] = useState(false);
+  const [nuevaFinca, setNuevaFinca] = useState(false);
 
   useEffect(() => {
     Promise.all([api.misFincas(), api.misOfertas()])
-      .then(([f, o]) => { setFincas(f); setOfertas(o); })
+      .then(([f, o]) => {
+        setFincas(f);
+        setOfertas(o);
+        setNuevaFinca(f.length === 0);
+        setPublicando(f.length > 0 && o.length === 0);
+      })
       .catch(setError);
+    api.misOrdenes().then(setOrdenes).catch(() => {});
   }, []);
+
+  const resumen = useMemo(() => {
+    if (!ofertas) return null;
+    const activas = ofertas.filter((o) => o.estado === 'ACTIVA');
+    return {
+      activas: activas.length,
+      kilos: activas.reduce((s, o) => s + Number(o.cantidadKg), 0),
+      porAlistar: ordenes.filter((o) => o.estado === 'CREADA').length,
+      porDespachar: ordenes.filter((o) => o.estado === 'ALISTADA').length,
+    };
+  }, [ofertas, ordenes]);
 
   if (error) return <Aviso error={error} />;
   if (!fincas || !ofertas) return <Cargando texto="Cargando su finca…" />;
 
+  const ofertasPorFinca = (id) => ofertas.filter((o) => o.fincaId === id).length;
+  const pendientes = resumen.porAlistar + resumen.porDespachar;
+
   return (
     <>
       <div className="titulo-con-accion">
-        <h1>Mi finca</h1>
-        <Link to="/ordenes" className="boton boton-secundario">Ver órdenes recibidas</Link>
-      </div>
-
-      <div className="dos-columnas">
-        <section className="tarjeta">
-          <h2>Publicar cosecha</h2>
-          <NuevaOferta fincas={fincas} alPublicar={(o) => setOfertas([o, ...ofertas])} />
-        </section>
-        <section className="tarjeta">
-          <h2>Mis fincas</h2>
-          {fincas.length === 0 ? <p className="nota">Aún no registra fincas.</p> : (
-            <ul className="lista-montos">
-              {fincas.map((f) => <li key={f.id}><span>{f.nombreFinca}</span><span>{f.municipio} · {f.hectareas} ha</span></li>)}
-            </ul>
+        <div>
+          <p className="saludo">Panel del agricultor</p>
+          <h1>Mi finca</h1>
+        </div>
+        <div className="acciones">
+          <Link to="/ordenes" className="boton boton-borde">
+            Órdenes recibidas{pendientes > 0 && <span className="contador">{pendientes}</span>}
+          </Link>
+          {fincas.length > 0 && (
+            <button type="button" className="boton boton-primario" onClick={() => setPublicando(true)}>+ Publicar cosecha</button>
           )}
-          <h3 className="titulo-chico">Registrar otra finca</h3>
-          <NuevaFinca alRegistrar={(f) => setFincas([f, ...fincas])} />
-        </section>
+        </div>
       </div>
 
-      <section>
-        <h2>Mis ofertas</h2>
-        {ofertas.length === 0 ? <Vacio titulo="Aún no publica cosechas." /> : (
-          <div className="tarjeta sin-relleno">
-            <table className="tabla">
-              <thead><tr><th>Producto</th><th>Categoría</th><th>Origen</th><th className="num">Disponible</th><th className="num">Precio/kg</th><th>Cosecha</th><th>Estado</th></tr></thead>
-              <tbody>
+      <dl className="kpis">
+        <div><dt>Fincas</dt><dd>{fincas.length}</dd></div>
+        <div><dt>Ofertas activas</dt><dd>{resumen.activas}</dd></div>
+        <div><dt>Kilos disponibles</dt><dd>{kg(resumen.kilos)}</dd></div>
+        <div className={resumen.porAlistar ? 'kpi-alerta' : ''}><dt>Órdenes por alistar</dt><dd>{resumen.porAlistar}</dd></div>
+        <div className={resumen.porDespachar ? 'kpi-alerta' : ''}><dt>Por despachar</dt><dd>{resumen.porDespachar}</dd></div>
+      </dl>
+
+      <div className="panel-columnas">
+        <div className="panel-principal">
+          <Plegable titulo="Publicar una cosecha" abierto={publicando} alCambiar={() => setPublicando(!publicando)}>
+            <NuevaOferta fincas={fincas} alPublicar={(o) => setOfertas([o, ...ofertas])} />
+          </Plegable>
+
+          <section>
+            <div className="seccion-cabeza seccion-cabeza-chica">
+              <h2>Mis ofertas</h2>
+              <span className="nota">{ofertas.length} en total</span>
+            </div>
+            {ofertas.length === 0 ? <Vacio titulo="Aún no publica cosechas." /> : (
+              <ul className="lista-ofertas">
                 {ofertas.map((o) => (
-                  <tr key={o.id}>
-                    <td><Link to={`/oferta/${o.id}`}>{o.tipo}</Link></td>
-                    <td>{o.categoria}</td>
-                    <td>{o.municipio}</td>
-                    <td className="num">{kg(o.cantidadKg)}</td>
-                    <td className="num">{cop(o.precioUnitario)}</td>
-                    <td>{dia(o.fechaCosecha)}</td>
-                    <td><span className={`chip ${o.estado === 'ACTIVA' ? 'chip-verde' : 'chip-gris'}`}>{o.estado}</span></td>
-                  </tr>
+                  <li key={o.id} className="oferta-fila">
+                    <ImagenCategoria categoria={o.categoria} alto={84} className="miniatura" />
+                    <div className="oferta-fila-texto">
+                      <Link to={`/oferta/${o.id}`} className="oferta-fila-titulo">{o.tipo}</Link>
+                      <span className="nota">{o.categoria} · {o.municipio} · cosecha {diaCorto(o.fechaCosecha)}</span>
+                    </div>
+                    <div className="oferta-fila-cifra"><b>{cop(o.precioUnitario)}</b><span className="nota">por kg</span></div>
+                    <div className="oferta-fila-cifra"><b>{kg(o.cantidadKg)}</b><span className="nota">disponible</span></div>
+                    <span className={`chip ${o.estado === 'ACTIVA' ? 'chip-verde' : 'chip-gris'}`}>{o.estado === 'ACTIVA' ? 'Activa' : 'Inactiva'}</span>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+              </ul>
+            )}
+          </section>
+        </div>
+
+        <aside className="lateral">
+          <section className="tarjeta">
+            <h2 className="titulo-chico">Mis fincas</h2>
+            {fincas.length === 0 ? <p className="nota">Aún no registra fincas.</p> : (
+              <ul className="lista-fincas">
+                {fincas.map((f) => (
+                  <li key={f.id}>
+                    <span className="finca-icono" aria-hidden="true">⌂</span>
+                    <div>
+                      <b>{f.nombreFinca}</b>
+                      <span className="nota">{f.municipio} · {f.hectareas} ha · {ofertasPorFinca(f.id)} {ofertasPorFinca(f.id) === 1 ? 'oferta' : 'ofertas'}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+          <Plegable titulo="Registrar otra finca" abierto={nuevaFinca} alCambiar={() => setNuevaFinca(!nuevaFinca)}>
+            <NuevaFinca alRegistrar={(f) => { setFincas([f, ...fincas]); setNuevaFinca(false); }} />
+          </Plegable>
+        </aside>
+      </div>
     </>
   );
 }
