@@ -43,7 +43,7 @@ municipio, precio promedio, reserva, carrito, orden (Factory), alistamiento, cot
 |---|---|
 | ![Estado, registro y login](evidencias/postman-produccion-1.png) | ![Login, 401 sin token y finca](evidencias/postman-produccion-2.png) |
 | ![Publicación, filtros y detalle](evidencias/postman-produccion-3.png) | ![Precio promedio, reserva y carrito](evidencias/postman-produccion-4.png) |
-| ![Orden, alistamiento y cotización de flete](evidencias/postman-produccion-5.png) | |
+| ![Orden, alistamiento y cotización de flete](evidencias/postman-produccion-5.png) | ![Cotización por zona y despacho programado](evidencias/postman-produccion-6.png) |
 
 ## Versión final
 
