@@ -79,6 +79,8 @@ public class SecurityConfig {
                     if (swaggerPublico) {
                         auth.requestMatchers(RUTAS_SWAGGER).permitAll();
                     }
+                    // Ruta que verifica el pipeline de CD tras cada despliegue.
+                    auth.requestMatchers(HttpMethod.GET, "/api/v1/estado").permitAll();
                     auth.requestMatchers("/error").permitAll()
                             .requestMatchers(HttpMethod.POST, "/api/v1/fincas").hasRole("AGRICULTOR")
                             .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/*").permitAll()
