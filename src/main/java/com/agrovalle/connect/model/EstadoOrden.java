@@ -9,5 +9,8 @@ public enum EstadoOrden {
     CREADA,
 
     /** El agricultor confirmó que el lote está alistado. */
-    ALISTADA
+    ALISTADA,
+
+    /** El agricultor programó la ruta y la fecha de despacho (HU-14). */
+    EN_DESPACHO
 }
