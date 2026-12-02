@@ -92,6 +92,8 @@ public class SecurityConfig {
                             .requestMatchers(HttpMethod.POST, "/api/v1/ordenes").hasRole("COMPRADOR")
                             .requestMatchers(HttpMethod.PATCH, "/api/v1/ordenes/*/alistamiento")
                             .hasRole("AGRICULTOR")
+                            .requestMatchers(HttpMethod.POST, "/api/v1/despachos").hasRole("AGRICULTOR")
+                            .requestMatchers(HttpMethod.GET, "/api/v1/despachos/cotizacion").permitAll()
                             .anyRequest().authenticated();
                 })
                 .exceptionHandling(e -> e

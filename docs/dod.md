@@ -34,7 +34,7 @@ Este DoD se fundamenta en los atributos de calidad de la norma **ISO/IEC 25010**
 ### Documentación
 - [ ] El `README.md` está actualizado si el cambio afecta ejecución, configuración o arquitectura.
 - [ ] La documentación técnica de `/docs` refleja el estado real del sistema.
-- [ ] Toda decisión arquitectónica relevante quedó registrada como **ADR** en `docs/adr/`.
+- [ ] Toda decisión arquitectónica relevante quedó registrada como **ADR** en `docs/architecture-decisions/`.
 - [ ] Las clases y métodos públicos tienen Javadoc.
 
 ### Conventional Commits

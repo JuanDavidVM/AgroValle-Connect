@@ -97,13 +97,12 @@ agrovalle-connect/
 │   └── commit-msg                  # Valida el formato Conventional Commits
 ├── docs/
 │   ├── dod.md                      # Definition of Done firmado por el equipo
-│   ├── ieee29148-req01.md          # HU-01 en ISO/IEC/IEEE 29148 frente a BDD
-│   ├── sprint-1-retrospective.md   # Retrospectiva del Sprint 1
-│   ├── sprint-2-planning.md        # Planificación y descomposición técnica del Sprint 2
-│   ├── bitacora-daily-scrum.md     # Bitácora de Daily Scrum
-│   ├── diseno/                     # MER, DER, schema.sql, arquitectura, patrones y diagramas UML
-│   └── adr/
-│       └── ADR-001-estrategia-de-ramificacion.md
+│   ├── bitacora-daily.md           # Bitácora de Daily Scrum
+│   ├── diseno/                     # MER, DER, schema.sql, arquitectura, patrones, diagramas UML y mockups
+│   ├── requirements/               # SyRS IEEE 29148 y espejo del Product Backlog en BDD
+│   ├── architecture-decisions/     # ADR-001 (despliegue en PaaS) y ADR-002 (ramificación)
+│   ├── metrics/                    # Métricas ágiles del corte 3
+│   └── sprints/                    # Artefactos por Sprint (sprint-0 … sprint-4, sprint-diseno)
 ├── src/
 │   ├── main/
 │   │   ├── java/com/agrovalle/connect/
@@ -148,6 +147,8 @@ agrovalle-connect/
 | GET | `/api/v1/productos?municipio=&categoria=` | HU-04: ofertas activas filtradas por municipio y categoría (ambos opcionales) | Público |
 | POST | `/api/v1/productos` | HU-02: publicación de lotes de cosecha (emite el evento `CosechaPublicadaEvent`) | Requiere JWT con rol AGRICULTOR |
 | GET | `/api/v1/precios/promedio?producto=Cafe&horas=24` | HU-03: precio promedio por kg sobre transacciones de la ventana (24 h por defecto, máximo 720) y sobre ofertas activas | Público |
+| POST | `/api/v1/despachos` | HU-14: programa la ruta de una orden `ALISTADA`; calcula el flete con el patrón Strategy según la zona del municipio de origen y publica `DespachoProgramadoEvent` | Requiere JWT con rol AGRICULTOR |
+| GET | `/api/v1/despachos/cotizacion?municipio=Dagua&kg=100` | HU-14: cotiza el flete desde un municipio del Valle | Público |
 | GET | `/api/v1/estado` | Estado del servicio, versión y perfiles activos; lo verifica el pipeline de CD | Público |
 
 La documentación interactiva está en `/swagger-ui.html` con la aplicación en ejecución.
@@ -185,7 +186,7 @@ La Guía de Trabajo Práctico plantea dos alternativas. El equipo eligió GitFlo
 
 **Mitigación del riesgo conocido.** GitFlow puede acumular deuda por integración tardía. El equipo lo neutraliza con dos políticas: las ramas de feature viven como máximo una sesión de trabajo, y es obligatorio sincronizar con `develop` (`git merge develop`) antes de abrir el Pull Request. Así los conflictos se resuelven en la rama del autor y nunca en la rama de integración.
 
-El registro formal de esta decisión está en [`docs/adr/ADR-001-estrategia-de-ramificacion.md`](docs/adr/ADR-001-estrategia-de-ramificacion.md).
+El registro formal de esta decisión está en [`docs/architecture-decisions/ADR-002-estrategia-de-ramificacion.md`](docs/architecture-decisions/ADR-002-estrategia-de-ramificacion.md).
 
 ### 7.2. Diagrama de ramificación (Mermaid)
 

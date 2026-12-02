@@ -51,7 +51,7 @@ conoce a las que están por encima de ella.
 5. Los suscriptores reaccionan por separado: auditoría (misma transacción) y notificación (tras confirmar).
 6. El controlador responde `201 Created` con el producto publicado.
 
-La secuencia detallada está en [diagramas-uml.md](../architecture/diagramas-uml.md).
+La secuencia detallada está en [diagramas-uml.md](diagramas-uml.md).
 
 ## 4. Patrones de diseño
 
@@ -61,7 +61,8 @@ La secuencia detallada está en [diagramas-uml.md](../architecture/diagramas-uml
 | **Singleton / IoC** | Creacional | Todos los `@Service`, `@Component` y `@Repository` | El contenedor de Spring crea una sola instancia de cada bean y la inyecta por constructor. |
 | **DTO** | Enterprise | `dto/*Request`, `dto/*Response` | Aísla las entidades JPA de los contratos JSON que expone la API. |
 | **Factory / Mapper** | Creacional | Métodos estáticos `desde(...)` de las respuestas, `ApiError.of(...)` y `UsuarioService.crear` | Centralizan la construcción de objetos y la conversión entre entidades y DTO. |
-| **Observer** | Comportamental | `CosechaPublicadaEvent` y los suscriptores de `listener/` | Desacopla la publicación de una cosecha de la auditoría y la notificación. Ver [`patrones.md`](patrones.md). |
+| **Observer** | Comportamental | `CosechaPublicadaEvent`, `DespachoProgramadoEvent` y los suscriptores de `listener/` | Desacopla la publicación de una cosecha y la programación de un despacho de la auditoría y las notificaciones. Ver [`patrones.md`](patrones.md). |
+| **Strategy** | Comportamental | `flete/EstrategiaFlete` y sus tres tarifas, elegidas por `CalculadoraFlete` | Calcula el flete de un despacho con una fórmula distinta según la zona del municipio de origen (HU-14). Ver [`patrones.md`](patrones.md#3-patrón-comportamental-strategy). |
 
 ## 5. Modelo de datos y su relación con las capas
 
