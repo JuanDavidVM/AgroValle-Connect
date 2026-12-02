@@ -1,13 +1,19 @@
 -- =============================================================================================
 -- V1 - Linea base del esquema de AgroValle Connect (PostgreSQL)
 --
--- Reproduce las doce tablas que la base de Supabase tiene realmente al 24 de noviembre de 2026,
--- verificadas contra information_schema. La base no se construyo ejecutando un script: la fue
--- creando Hibernate con ddl-auto=update a medida que aparecian las entidades, de modo que solo
--- existen las tablas con clase JPA.
+-- Describe el esquema que las entidades esperan para las doce tablas que existian en Supabase al
+-- 24 de noviembre de 2026. La base no se construyo ejecutando un script: la fue creando Hibernate
+-- con ddl-auto=update a medida que aparecian las entidades, de modo que solo existen las tablas
+-- con clase JPA.
 --
 -- En la base existente Flyway marca esta version como baseline y no la ejecuta. En una base vacia
--- la ejecuta completa, y el resultado es equivalente a lo que hay hoy en Supabase.
+-- la ejecuta completa.
+--
+-- Correccion del 1 de diciembre de 2026: este archivo NO era copia fiel de Supabase. Alli
+-- agricultores y compradores_comerciales conservaban columnas de un mapeo anterior (id,
+-- usuario_id, municipio) con la clave primaria en "id" y las claves foraneas de fincas, ordenes,
+-- reservas y carritos apuntando a ella. V4 retira ese legado; a partir de V4 ambas bases
+-- coinciden.
 --
 -- Dos ausencias deliberadas. Las tablas de mensajeria y logistica no estan aqui porque no existen:
 -- entran como migraciones cuando sus historias se implementen. Y la tabla huerfana usuarios, que
