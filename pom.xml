@@ -14,7 +14,7 @@
 
     <groupId>com.agrovalle</groupId>
     <artifactId>agrovalle-connect</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>3.0.0</version>
     <name>AgroValle Connect</name>
     <description>Plataforma web que conecta la oferta agricola del Valle del Cauca con la demanda comercial urbana</description>
 

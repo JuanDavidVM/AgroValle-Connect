@@ -30,4 +30,24 @@ El esquema de la base dejó de crearse a mano: Flyway lo aplica al arrancar desd
   Strategy y `POST /api/v1/despachos` programa el despacho de una orden. El patrón está documentado en
   [`patrones.md`](../../diseno/patrones.md) y [`arquitectura-mvc-gof.md`](../../diseno/arquitectura-mvc-gof.md).
 
+## Demo end-to-end verificada en producción
+
+El 1 de diciembre de 2026 la colección de Postman
+([`docs/postman/`](../../postman/README.md)) se ejecutó completa contra
+`https://agrovalle-connect-1.onrender.com`: 21 peticiones, **29 pruebas superadas, 0 fallidas**. Recorre el guion de
+la demo de la Sesión 16: estado del servicio, registro y login JWT, publicación de cosecha (Observer), filtros por
+municipio, precio promedio, reserva, carrito, orden (Factory), alistamiento, cotización de flete por municipio
+(Strategy) y programación del despacho (Observer).
+
+| | |
+|---|---|
+| ![Estado, registro y login](evidencias/postman-produccion-1.png) | ![Login, 401 sin token y finca](evidencias/postman-produccion-2.png) |
+| ![Publicación, filtros y detalle](evidencias/postman-produccion-3.png) | ![Precio promedio, reserva y carrito](evidencias/postman-produccion-4.png) |
+| ![Orden, alistamiento y cotización de flete](evidencias/postman-produccion-5.png) | |
+
+## Versión final
+
+`pom.xml` pasa a `3.0.0` y el commit de entrega en `main` lleva el tag `v3.0.0-final`. `GET /api/v1/estado`
+informa esa versión en producción.
+
 Criterios de terminado: [`docs/dod.md`](../../dod.md). Backlog: [`product-backlog-bdd.md`](../../requirements/product-backlog-bdd.md).
