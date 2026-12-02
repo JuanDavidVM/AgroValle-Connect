@@ -147,6 +147,8 @@ agrovalle-connect/
 | POST | `/api/v1/fincas` | HU-08: registro de fincas por municipio del Valle | Requiere JWT con rol AGRICULTOR |
 | GET | `/api/v1/productos?municipio=&categoria=` | HU-04: ofertas activas filtradas por municipio y categoría (ambos opcionales) | Público |
 | POST | `/api/v1/productos` | HU-02: publicación de lotes de cosecha (emite el evento `CosechaPublicadaEvent`) | Requiere JWT con rol AGRICULTOR |
+| GET | `/api/v1/precios/promedio?producto=Cafe&horas=24` | HU-03: precio promedio por kg sobre transacciones de la ventana (24 h por defecto, máximo 720) y sobre ofertas activas | Público |
+| GET | `/api/v1/estado` | Estado del servicio, versión y perfiles activos; lo verifica el pipeline de CD | Público |
 
 La documentación interactiva está en `/swagger-ui.html` con la aplicación en ejecución.
 
