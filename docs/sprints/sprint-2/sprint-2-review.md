@@ -82,7 +82,7 @@ receptores:
   interfaz `Notificador`. `NotificadorLog` es la implementación actual y puede sustituirse por otro canal.
 
 Agregar un receptor nuevo no exige modificar el servicio emisor. El detalle está en
-[`diseno/patrones.md`](diseno/patrones.md).
+[`diseno/patrones.md`](../../diseno/patrones.md).
 
 ### 4.3 Principios SOLID demostrados
 
@@ -115,11 +115,11 @@ entidades JPA del paquete `model`, que Hibernate usa y las pruebas no necesitan 
 
 | Evidencia | Captura |
 |-----------|---------|
-| Workflow de despliegue continuo con sus cinco ejecuciones completadas en verde | ![Despliegue continuo en verde](evidencias/sprint-2/actions-cd-verde.png) |
-| Reporte HTML de JaCoCo con la cobertura por paquete | ![Reporte de cobertura JaCoCo](evidencias/sprint-2/jacoco-cobertura.png) |
-| Cifras de cobertura y número de pruebas de la ejecución limpia | ![Métricas de la ejecución limpia](evidencias/sprint-2/metricas-ejecucion-limpia.png) |
-| Tablero de GitHub Projects con los límites WIP visibles: In progress 0/3, In review 0/2 | ![Tablero Kanban con límites WIP](evidencias/sprint-2/tablero-wip.png) |
-| Reglas de protección de rama: un ruleset para `main` y otro para `develop`, con cuatro reglas cada uno y cada uno apuntando a una sola rama | ![Rulesets de main y develop](evidencias/sprint-2/rulesets-ramas.png) |
+| Workflow de despliegue continuo con sus cinco ejecuciones completadas en verde | ![Despliegue continuo en verde](evidencias/actions-cd-verde.png) |
+| Reporte HTML de JaCoCo con la cobertura por paquete | ![Reporte de cobertura JaCoCo](evidencias/jacoco-cobertura.png) |
+| Cifras de cobertura y número de pruebas de la ejecución limpia | ![Métricas de la ejecución limpia](evidencias/metricas-ejecucion-limpia.png) |
+| Tablero de GitHub Projects con los límites WIP visibles: In progress 0/3, In review 0/2 | ![Tablero Kanban con límites WIP](evidencias/tablero-wip.png) |
+| Reglas de protección de rama: un ruleset para `main` y otro para `develop`, con cuatro reglas cada uno y cada uno apuntando a una sola rama | ![Rulesets de main y develop](evidencias/rulesets-ramas.png) |
 
 
 ## 7. Retroalimentación recibida
@@ -141,7 +141,7 @@ Decisiones de diseño que quedaron pendientes de confirmación del Product Owner
 | Situación | Historias |
 |-----------|-----------|
 | Terminadas en los Sprints 1 y 2 | HU-01, HU-06, HU-07, HU-08, HU-02, HU-04 |
-| Pendientes en el backlog | Las demás historias de [`BACKLOG.md`](../BACKLOG.md) |
+| Pendientes en el backlog | Las demás historias de [`BACKLOG.md`](../../../BACKLOG.md) |
 | Patrón comportamental futuro | Strategy para fletes y comisiones por municipio, cuando existan órdenes y envíos |
 
 ## 9. Artefactos del Sprint de Diseño entregados
@@ -151,9 +151,9 @@ Decisiones de diseño que quedaron pendientes de confirmación del Product Owner
 | Modelo Entidad-Relación y DER en 3FN | `docs/diseno/modelo-entidad-relacion.png`, `docs/diseno/modelo-datos-der.png` |
 | Script DDL PostgreSQL | `docs/diseno/schema.sql` |
 | Arquitectura MVC en 4 capas y patrones | `docs/diseno/arquitectura-mvc-gof.md`, `docs/diseno/patrones.md` |
-| Diagramas UML de secuencia, colaboración, componentes y despliegue | `docs/architecture/diagramas-uml.md` |
+| Diagramas UML de secuencia, colaboración, componentes y despliegue | `docs/diseno/diagramas-uml.md` |
 | Wireframes de las pantallas principales | `docs/diseno/wireframes.md` |
-| Especificación IEEE 29148 de HU-01 con matriz comparativa | `docs/ieee29148-req01.md` |
+| Especificación IEEE 29148 de HU-01 con matriz comparativa | `docs/requirements/ieee-29148-syrs-agrovalle.md` |
 
 ## 10. Conclusión
 

@@ -8,7 +8,7 @@
 
 Analizar cómo el Scrum Team organizó y ejecutó el Sprint 2, identificar qué prácticas conviene iniciar, detener o
 mantener, y verificar el efecto de las acciones acordadas en la
-[retrospectiva del Sprint 1](sprint-1-retrospective.md). El análisis se centra en el proceso de trabajo; el resultado
+[retrospectiva del Sprint 1](../sprint-1/sprint-1-retrospective.md). El análisis se centra en el proceso de trabajo; el resultado
 técnico se documenta en la [Sprint Review](sprint-2-review.md).
 
 ## 2. Contexto del Sprint

@@ -50,7 +50,7 @@ que realmente se gestionó:
 | Pull Requests integrados | 13 entre el 21 y el 23 de noviembre |
 | Origen del alcance | Plan de corrección de la auditoría interna del repositorio, ejecutado por bloques |
 | Entregables de infraestructura | Perfil de staging, `Dockerfile` multietapa, pipeline de CD, CORS y Swagger por entorno |
-| Entregables de documentación | ADR-002, documento consolidado de UML, review del Sprint 1, evidencias del Sprint 2 |
+| Entregables de documentación | ADR de hosting (hoy ADR-001), documento consolidado de UML, review del Sprint 1, evidencias del Sprint 2 |
 
 ## 3. Burndown y Diagrama de Flujo Acumulado
 
@@ -93,7 +93,7 @@ El tablero opera con límites de trabajo en progreso declarados y visibles: `In 
 3 elementos e `In review` limitado a 2, conforme al límite WIP = 3 que exige el proceso Scrumban.
 Al cierre del corte ambas columnas están en cero y la columna `Done` acumula 60 elementos.
 
-![Tablero con los límites WIP](../evidencias/sprint-2/tablero-wip.png)
+![Tablero con los límites WIP](../sprints/sprint-2/evidencias/tablero-wip.png)
 
 ## 4. Tiempos de flujo
 
@@ -160,7 +160,7 @@ Con esos tres elementos el Lead Time del Sprint 4 será medible sin trabajo adic
 | Estilo Checkstyle | 0 violaciones | 0 violaciones |
 | Verificación automática del despliegue | `GET /api/v1/productos` responde 200 | Comprobada por el paso final de `cd.yml` |
 
-![Reporte consolidado de cobertura JaCoCo](../evidencias/sprint-2/jacoco-cobertura.png)
+![Reporte consolidado de cobertura JaCoCo](../sprints/sprint-2/evidencias/jacoco-cobertura.png)
 
 Las cifras provienen de una ejecución limpia de `mvn clean verify` del 23 de noviembre de 2026, con
 los umbrales de `jacoco:check` cumplidos. El hallazgo AV-025 quedó cerrado: el paquete `exception`

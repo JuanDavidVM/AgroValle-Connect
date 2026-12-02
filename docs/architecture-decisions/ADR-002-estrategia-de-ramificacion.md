@@ -1,4 +1,10 @@
-# ADR-001: Adopcion de GitFlow como estrategia de ramificacion
+# ADR-002: Adopcion de GitFlow como estrategia de ramificacion
+
+> **Renumeración (1 de diciembre de 2026).** Esta decisión se publicó originalmente como
+> ADR-001 en `docs/adr/ADR-001-estrategia-de-ramificacion.md`. Para alinear el repositorio
+> con la especificación de entrega, que reserva ADR-001 para el despliegue a PaaS, pasó a ser
+> ADR-002 y se movió a `docs/architecture-decisions/`. El despliegue es ahora
+> [ADR-001](ADR-001-despliegue-produccion-paas.md). El contenido de la decisión no cambió.
 
 - **Estado:** Aceptada
 - **Fecha:** Sprint 0
