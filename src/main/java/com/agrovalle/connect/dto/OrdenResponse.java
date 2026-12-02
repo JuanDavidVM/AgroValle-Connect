@@ -11,6 +11,8 @@ public record OrdenResponse(
         String estado,
         Long agricultorId,
         String agricultor,
+        Long compradorId,
+        String comprador,
         List<DetalleOrdenResponse> detalles,
         BigDecimal total,
         LocalDateTime fechaCreacion,
@@ -25,6 +27,7 @@ public record OrdenResponse(
     public static OrdenResponse desde(Orden o) {
         return new OrdenResponse(o.getId(), o.getNumeroOrden(), o.getEstado().name(),
                 o.getAgricultor().getId(), o.getAgricultor().getNombreVisible(),
+                o.getComprador().getId(), o.getComprador().getNombreVisible(),
                 o.getDetalles().stream().map(DetalleOrdenResponse::desde).toList(),
                 o.getTotal(), o.getFechaCreacion(), o.getFechaAlistamiento());
     }
