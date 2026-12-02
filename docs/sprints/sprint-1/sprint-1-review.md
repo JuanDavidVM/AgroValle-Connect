@@ -129,7 +129,7 @@ mediciones posteriores y no deben atribuirse a este Sprint.
 |-----------|-----------|
 | Planificación, capacidad y desglose de tareas técnicas | [`sprint-1-planning.md`](sprint-1-planning.md) |
 | Documentación de los endpoints y esquemas del incremento | [`sprint-1-api.md`](sprint-1-api.md) |
-| Bitácora de las seis sesiones de Daily Scrum | [`bitacora-daily-scrum.md`](bitacora-daily-scrum.md) |
+| Bitácora de las seis sesiones de Daily Scrum | [`bitacora-daily.md`](../../bitacora-daily.md) |
 | Retrospectiva del Sprint 1 | [`sprint-1-retrospective.md`](sprint-1-retrospective.md) |
 | Historial de integración del incremento | Pull Requests #17 a #20 en el repositorio |
 | Demo ejecutable tal como se presentó | Carpeta `agrovalle-connect-demo/` en el árbol del 30 de septiembre de 2026 |
@@ -152,7 +152,7 @@ repositorio.
 |-----------|-----------|
 | Terminadas en el Sprint 1 | HU-01, HU-06, HU-07 |
 | Siguientes en prioridad | HU-08, HU-02 y HU-04, seleccionadas después para el Sprint 2 |
-| Pendientes en el backlog | Las demás historias de [`../BACKLOG.md`](../BACKLOG.md) |
+| Pendientes en el backlog | Las demás historias de [`../BACKLOG.md`](../../../BACKLOG.md) |
 
 ## 9. Conclusión
 

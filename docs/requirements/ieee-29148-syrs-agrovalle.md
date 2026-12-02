@@ -1,7 +1,7 @@
 # Especificación de requisitos de HU-01 según ISO/IEC/IEEE 29148:2018
 
 **Historia de origen:** HU-01 — Registro de Agricultores · **Prioridad:** Must Have · **Estimación:** 5 Story Points (BACKLOG)
-**Estado:** implementada en el Sprint 1 · **Proyecto:** AgroValle Connect · **Documento:** `docs/ieee29148-req01.md`
+**Estado:** implementada en el Sprint 1 · **Proyecto:** AgroValle Connect · **Documento:** `docs/requirements/ieee-29148-syrs-agrovalle.md`
 
 ## 1. Introducción
 

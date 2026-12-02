@@ -36,11 +36,11 @@ cinco hallazgos diferidos son de severidad media y ninguno bloquea los requisito
 | AV-007 | Alta | Commit directo a `main` sin Pull Request | Resuelto | Rulesets de `main` y `develop` que exigen Pull Request |
 | AV-008 | Alta | `sprint-2-review.md` con 7 marcadores de evidencia sin rellenar | Resuelto | PR #73; los siete marcadores reemplazados por capturas reales y cifras medidas |
 | AV-009 | Alta | Contradicción de cobertura dentro del mismo review | Resuelto | PR #73; se elimina el "superior al 80 %" y queda la cifra de una ejecución limpia |
-| AV-010 | Alta | Falta `docs/sprint-1-review.md` | Resuelto | PR #70; ceremonia documentada de forma retroactiva a partir de los artefactos versionados |
+| AV-010 | Alta | Falta `docs/sprint-1-review.md` | Resuelto | PR #70, hoy en `docs/sprints/sprint-1/sprint-1-review.md`; ceremonia documentada de forma retroactiva a partir de los artefactos versionados |
 | AV-011 | Alta | HU-01: el escenario BDD declara un endpoint que no existe | Resuelto | PR #78; `BACKLOG.md` pasa a declarar `POST /api/v1/agricultores`, el endpoint que el código expone. Se corrigió también HU-07, que tenía el mismo defecto |
 | AV-012 | Alta | Falta `docs/metrics/sprint-metrics-corte3.md` | Resuelto | PR #74; informe con velocidad, Cycle Time medido sobre el historial de Git e indicadores de calidad |
-| AV-013 | Alta | Falta el ADR de hosting y estrategia de despliegue | Resuelto | PR #67, `docs/architecture-decisions/ADR-002-hosting-staging.md` en formato Nygard |
-| AV-014 | Alta | Faltan 4 de los 7 diagramas Mermaid y la ruta no coincide | Resuelto | PR #69; los 7 diagramas en `docs/architecture/diagramas-uml.md`, verificados con `mermaid-cli` |
+| AV-013 | Alta | Falta el ADR de hosting y estrategia de despliegue | Resuelto | PR #67, hoy `docs/architecture-decisions/ADR-001-despliegue-produccion-paas.md` (renumerado desde ADR-002) en formato Nygard |
+| AV-014 | Alta | Faltan 4 de los 7 diagramas Mermaid y la ruta no coincide | Resuelto | PR #69; los 7 diagramas, hoy en `docs/diseno/diagramas-uml.md`, verificados con `mermaid-cli` |
 | AV-015 | Alta | 5 commits fuera de Conventional Commits por ediciones desde la web | Aceptado | El historial no se reescribe. La práctica está corregida hacia adelante con el hook `commit-msg` |
 | AV-016 | Media | 18 ramas `feature/*` fusionadas y no borradas | Resuelto | Las 18 originales y las 14 acumuladas en los Bloques C, D y E se borraron tras fusionarse. Al cierre el remoto solo conserva `main`, `develop` y `feature/sprint1-readme` |
 | AV-017 | Media | Dos archivos sin rastrear contradicen los `.properties` versionados | Por confirmar | Hallazgo de la copia local: comprobar que `application.yml` y su variante de staging sin rastrear ya no existan en el directorio de trabajo |
@@ -66,4 +66,4 @@ abría y el servidor la cerraba durante el handshake TLS. Se descartaron por eli
 las credenciales, el usuario del pooler, las restricciones de red y el propio pooler, que aceptaba
 la misma conexión desde otra red. Recrear el servicio en otra región de Render lo resolvió, con el
 cambio de subdominio correspondiente. El diagnóstico completo y la limitación que expone están
-registrados en las consecuencias del [ADR-002](architecture-decisions/ADR-002-hosting-staging.md).
+registrados en las consecuencias del [ADR-001](architecture-decisions/ADR-001-despliegue-produccion-paas.md).

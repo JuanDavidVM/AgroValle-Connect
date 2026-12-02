@@ -116,7 +116,7 @@ ofertas activas que coinciden, o con un arreglo vacío si no hay coincidencias.
 
 ## 8. Definition of Done aplicada
 
-Ninguna historia se da por terminada sin cumplir [`docs/dod.md`](dod.md): compilación local, `mvn checkstyle:check`
+Ninguna historia se da por terminada sin cumplir [`docs/dod.md`](../../dod.md): compilación local, `mvn checkstyle:check`
 sin advertencias, pruebas en verde, cobertura JaCoCo ≥ 60 % en instrucciones y ramas, Conventional Commits, hooks de
 Husky activos, Pull Request aprobado por un compañero y criterios de aceptación BDD verificados.
 

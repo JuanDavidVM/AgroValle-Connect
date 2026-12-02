@@ -1,12 +1,21 @@
-# ADR-002: Hosting de staging en Render con contenedor Docker
+# ADR-001: Despliegue de producción en PaaS (Render) con contenedor Docker
 
 ## Estado
 
 **Aprobado.** 22 de noviembre de 2026. Implementada y en operación.
 
-Supera la propuesta inicial del Sprint 3, que planteaba documentar la selección de
-plataforma como ADR-001; ese número ya estaba asignado a la decisión de ramificación
-(`docs/adr/`), por lo que esta decisión se numera como ADR-002.
+> **Renumeración (1 de diciembre de 2026).** Esta decisión se publicó originalmente como
+> ADR-002 (`docs/architecture-decisions/ADR-002-hosting-staging.md`), porque el número
+> ADR-001 lo ocupaba la estrategia de ramificación. Para alinear el repositorio con la
+> especificación de entrega, que espera el despliegue a PaaS como ADR-001, se intercambiaron
+> los números: la ramificación pasó a ser
+> [ADR-002](ADR-002-estrategia-de-ramificacion.md). El contenido de la decisión no cambió.
+
+> **Perfil de despliegue.** Donde este documento dice "staging" se refiere al servicio
+> desplegado en Render. Desde el Sprint 4 la aplicación corre allí con el perfil `prod`
+> (`src/main/resources/application-prod.yml`, que el `Dockerfile` activa por defecto);
+> `staging` se conserva como alias del mismo perfil. El pipeline de CD verifica el despliegue
+> con `GET /api/v1/estado`, que debe responder 200.
 
 El despliegue descrito aquí está en funcionamiento y verificado:
 `GET https://agrovalle-connect-1.onrender.com/api/v1/productos` responde 200 con la
@@ -69,11 +78,13 @@ con la siguiente configuración:
    La reversión consiste en redesplegar el commit anterior desde el historial de `cd.yml`.
 6. **Verificación posterior al despliegue.** Un despliegue se considera correcto cuando
    `GET /api/v1/productos` responde 200 con la lista en JSON. Esa llamada es el healthcheck
-   funcional del servicio y la evidencia que se adjunta al cierre del corte.
+   funcional del servicio y la evidencia que se adjunta al cierre del corte. *Actualización
+   Sprint 4:* `cd.yml` verifica ahora `GET /api/v1/estado`, un endpoint público que no toca
+   la base y solo responde si la aplicación arrancó con Flyway aplicado y el esquema validado.
 7. **Configuración por variables de entorno.** `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME`,
    `SUPABASE_DB_PASSWORD`, `JWT_SECRET` y `PORT` son obligatorias; `CORS_ORIGINS`,
    `SWAGGER_PUBLICO`, `DDL_AUTO` y `JWT_EXPIRATION` son opcionales y tienen valor por
-   defecto en el perfil de staging. Ningún secreto vive en el repositorio.
+   defecto en el perfil `prod` (alias `staging`). Ningún secreto vive en el repositorio.
 
 ## Consecuencias
 
@@ -136,6 +147,6 @@ con la siguiente configuración:
 
 - `Dockerfile` y `.dockerignore` en la raíz del repositorio (PR #61).
 - `.github/workflows/cd.yml` (PR #62).
-- `docs/architecture/diagramas-uml.md`, diagrama de despliegue.
-- `docs/adr/ADR-001` sobre estrategia de ramificación.
+- [`docs/diseno/diagramas-uml.md`](../diseno/diagramas-uml.md), diagrama de despliegue.
+- [ADR-002](ADR-002-estrategia-de-ramificacion.md) sobre estrategia de ramificación.
 - Formato: Michael Nygard, *Documenting Architecture Decisions* (2011).

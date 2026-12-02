@@ -547,10 +547,10 @@ pausa levanta el contenedor y tarda más de lo normal.
 
 ## Decisiones de arquitectura relacionadas
 
-- [`docs/architecture-decisions/ADR-002-hosting-staging.md`](../architecture-decisions/ADR-002-hosting-staging.md)
+- [`docs/architecture-decisions/ADR-001-despliegue-produccion-paas.md`](../architecture-decisions/ADR-001-despliegue-produccion-paas.md)
   — plataforma de hosting de staging, empaquetado en contenedor, estrategia de despliegue
   y verificación posterior. Es la decisión que sustenta el diagrama 7.
-- [`docs/adr/ADR-001-estrategia-de-ramificacion.md`](../adr/ADR-001-estrategia-de-ramificacion.md)
+- [`docs/architecture-decisions/ADR-002-estrategia-de-ramificacion.md`](../architecture-decisions/ADR-002-estrategia-de-ramificacion.md)
   — adopción de GitFlow, que explica por qué el disparador del pipeline distingue entre
   `develop` y `main`.
 
