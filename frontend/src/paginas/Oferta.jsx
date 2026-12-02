@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { Aviso, Campo, Cargando } from '../componentes/comunes.jsx';
+import ImagenCategoria from '../componentes/ImagenCategoria.jsx';
 import { useSesion } from '../sesion.jsx';
 import { cop, dia, kg, momento } from '../formato.js';
 
@@ -53,15 +54,16 @@ export default function Oferta() {
     <div className="detalle">
       <Link to="/" className="volver">← Volver al catálogo</Link>
       <div className="detalle-columnas">
-        <article className="tarjeta">
+        <article className="tarjeta sin-relleno-arriba">
+          <ImagenCategoria categoria={oferta.categoria} alto={240} className="detalle-imagen" />
           <div className="tarjeta-cabeza">
             <span className="chip chip-verde">{oferta.categoria}</span>
             <span className={`chip ${oferta.estado === 'ACTIVA' ? 'chip-gris' : 'chip-ambar'}`}>{oferta.estado}</span>
           </div>
           <h1>{oferta.tipo}</h1>
+          <p className="producto-precio grande">{cop(oferta.precioUnitario)} <small>por kilogramo</small></p>
           {oferta.descripcion && <p className="descripcion">{oferta.descripcion}</p>}
           <dl className="datos datos-grandes">
-            <div><dt>Precio por kg</dt><dd className="precio">{cop(oferta.precioUnitario)}</dd></div>
             <div><dt>Disponible</dt><dd>{kg(oferta.cantidadKg)}</dd></div>
             <div><dt>Municipio de origen</dt><dd>{oferta.municipio}</dd></div>
             <div><dt>Fecha de cosecha</dt><dd>{dia(oferta.fechaCosecha)}</dd></div>

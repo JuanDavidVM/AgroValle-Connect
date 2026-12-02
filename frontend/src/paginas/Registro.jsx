@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { MUNICIPIOS } from '../catalogos.js';
 import { Aviso, Campo } from '../componentes/comunes.jsx';
@@ -10,8 +10,10 @@ const VACIO_COMPRADOR = { razonSocial: '', nit: '', correo: '', telefono: '', di
 /** HU-01 y HU-07: registro de agricultores y de compradores comerciales. */
 export default function Registro() {
   const navegar = useNavigate();
-  const [tipo, setTipo] = useState('AGRICULTOR');
-  const [datos, setDatos] = useState(VACIO_AGRICULTOR);
+  const [parametros] = useSearchParams();
+  const inicial = parametros.get('tipo') === 'comprador' ? 'COMPRADOR' : 'AGRICULTOR';
+  const [tipo, setTipo] = useState(inicial);
+  const [datos, setDatos] = useState(inicial === 'AGRICULTOR' ? VACIO_AGRICULTOR : VACIO_COMPRADOR);
   const [error, setError] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
