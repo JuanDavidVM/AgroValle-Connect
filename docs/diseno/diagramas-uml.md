@@ -44,6 +44,7 @@ diagramas. La correspondencia es directa:
 | HU-11 Carrito | Dado un comprador con ofertas de varios agricultores, cuando consulta su carrito, entonces recibe el subtotal por agricultor y el total | `GET /api/v1/carrito` | 9 |
 | HU-12 Emisión de orden | Dado un carrito con stock reservado, cuando emite la orden, entonces se genera una por agricultor en estado CREADA y el carrito queda vacío | `POST /api/v1/ordenes` | 5 y 8 |
 | HU-13 Alistamiento | Dado un agricultor con una orden propia en estado CREADA, cuando confirma el alistamiento, entonces la orden pasa a ALISTADA con su marca de tiempo | `PATCH /api/v1/ordenes/{numero}/alistamiento` | 8 |
+| HU-14 Ruta de despacho | Dado un agricultor con una orden propia en estado ALISTADA, cuando programa la fecha y la ruta, entonces se crea el despacho con su flete y la orden pasa a EN_DESPACHO | `POST /api/v1/despachos` | 8 |
 
 La numeración de las historias es la del `BACKLOG.md` del equipo. La autenticación es
 HU-06 en el backlog del proyecto.
@@ -398,16 +399,23 @@ stateDiagram-v2
     state "Orden" as O {
         [*] --> CREADA : POST /api/v1/ordenes
         CREADA --> ALISTADA : PATCH alistamiento del agricultor
-        ALISTADA --> [*]
+        ALISTADA --> EN_DESPACHO : POST /api/v1/despachos (HU-14)
+        EN_DESPACHO --> [*]
     }
 ```
 
-Las dos transiciones hacia `CONSUMIDA` y hacia `ALISTADA` son las únicas que el código
+Las transiciones hacia `CONSUMIDA`, `ALISTADA` y `EN_DESPACHO` son las que el código
 ejecuta hoy. `CANCELADA` existe en el modelo porque anular una reserva devuelve stock y
 esa operación todavía no tiene historia asignada: se deja declarada para que el día que
 llegue no haya que migrar datos. El paso de `CREADA` a `ALISTADA` solo lo puede disparar
 el agricultor dueño de la orden, y es irreversible: un segundo intento responde 409 para
 no pisar la marca de tiempo original.
+
+El paso de `ALISTADA` a `EN_DESPACHO` ocurre cuando ese mismo agricultor programa la ruta
+de despacho (HU-14). En la misma transacción se crea el despacho con el flete calculado por
+la estrategia de la zona del municipio de origen, y al confirmarse se publica
+`DespachoProgramadoEvent` para avisar al comprador. Una orden solo admite un despacho: un
+segundo intento, o uno sobre una orden que aún no está `ALISTADA`, responde 409.
 
 ## 9. Diagrama de componentes: arquitectura multicapa de Spring Boot
 
