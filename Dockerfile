@@ -44,8 +44,12 @@ USER agrovalle
 # JVM calcula mal su heap y el contenedor muere por falta de memoria.
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
 
+# Perfil por defecto de la imagen. Si el servicio define su propia
+# SPRING_PROFILES_ACTIVE, esa tiene prioridad ('staging' es alias de 'prod').
+ENV SPRING_PROFILES_ACTIVE=prod
+
 # Informativo: el puerto real lo inyecta Render en la variable PORT, que
-# application-staging.yml ya lee.
+# application-prod.yml ya lee.
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

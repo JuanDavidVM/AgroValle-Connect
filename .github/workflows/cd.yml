@@ -18,7 +18,10 @@ concurrency:
 
 env:
   URL_STAGING: https://agrovalle-connect-1.onrender.com
-  RUTA_VERIFICACION: /api/v1/productos
+  # Endpoint de estado que la especificacion de entrega exige en 200 OK. Es
+  # publico y no toca la base: si responde, la aplicacion arranco con Flyway
+  # aplicado y el esquema validado por Hibernate.
+  RUTA_VERIFICACION: /api/v1/estado
 
 jobs:
   desplegar-staging:

@@ -1,5 +1,6 @@
 package com.agrovalle.connect.config;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -7,12 +8,14 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Properties;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.core.env.PropertySource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.core.io.support.PropertiesLoaderUtils;
 import org.springframework.core.io.support.ResourcePatternResolver;
 
 /**
@@ -25,7 +28,7 @@ import org.springframework.core.io.support.ResourcePatternResolver;
  */
 class PerfilesYamlTest {
 
-    private static final String PERFIL_STAGING = "application-staging.yml";
+    private static final String PERFIL_PROD = "application-prod.yml";
 
     private final YamlPropertySourceLoader cargador = new YamlPropertySourceLoader();
 
@@ -41,7 +44,7 @@ class PerfilesYamlTest {
 
     private void exigeClave(PropertySource<?> fuente, String clave) {
         assertNotNull(fuente.getProperty(clave),
-                "El perfil de staging no define '" + clave + "', que la aplicacion si lee.");
+                "El perfil de produccion no define '" + clave + "', que la aplicacion si lee.");
     }
 
     @Test
@@ -55,13 +58,20 @@ class PerfilesYamlTest {
     }
 
     @Test
-    void perfilStaging_defineLasClavesQueLaAplicacionLee() {
-        PropertySource<?> staging = cargar(PERFIL_STAGING, new ClassPathResource(PERFIL_STAGING));
-        exigeClave(staging, "spring.datasource.url");
-        exigeClave(staging, "spring.datasource.username");
-        exigeClave(staging, "spring.datasource.password");
-        exigeClave(staging, "app.jwt.secret");
-        exigeClave(staging, "app.jwt.expiration-ms");
-        exigeClave(staging, "server.port");
+    void perfilProd_defineLasClavesQueLaAplicacionLee() {
+        PropertySource<?> prod = cargar(PERFIL_PROD, new ClassPathResource(PERFIL_PROD));
+        exigeClave(prod, "spring.datasource.url");
+        exigeClave(prod, "spring.datasource.username");
+        exigeClave(prod, "spring.datasource.password");
+        exigeClave(prod, "app.jwt.secret");
+        exigeClave(prod, "app.jwt.expiration-ms");
+        exigeClave(prod, "server.port");
+    }
+
+    @Test
+    void perfilStaging_esAliasDeProd() throws IOException {
+        // Un servicio que aun declare SPRING_PROFILES_ACTIVE=staging debe cargar application-prod.yml.
+        Properties base = PropertiesLoaderUtils.loadProperties(new ClassPathResource("application.properties"));
+        assertEquals("prod", base.getProperty("spring.profiles.group.staging"));
     }
 }
